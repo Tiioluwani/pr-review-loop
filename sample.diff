@@ -1,0 +1,15 @@
+diff --git a/app.py b/app.py
+index 1111111..2222222 100644
+--- a/app.py
++++ b/app.py
+@@ -10,6 +10,10 @@ def get_user(user_id):
+     return db.query(User).filter_by(id=user_id).first()
+
+
++def get_user_by_name(name):
++    query = "SELECT * FROM users WHERE name = '" + name + "'"
++    return db.execute(query)
++
++
+ def list_users():
+     return db.query(User).all()
